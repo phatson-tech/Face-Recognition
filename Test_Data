@@ -1,0 +1,26 @@
+# ==========================================
+# PHẦN 2: KIỂM TRA (TEST)
+# ==========================================
+
+class_labels = {v: k for k, v in train_generator.class_indices.items()}
+img_path = '/content/psonv8.jpg'
+
+img = image.load_img(img_path, target_size=(200, 200))
+img_array = image.img_to_array(img)
+img_array = np.expand_dims(img_array, axis=0)
+img_array = img_array / 255.0
+
+predictions = model.predict(img_array)
+predicted_class_index = np.argmax(predictions, axis=1)[0]
+predicted_name = class_labels[predicted_class_index]
+confidence_score = np.max(predictions) * 100
+
+print("=========================================++")
+print(f"Hệ thống nhận diện đây là : {predicted_name}")
+print(f"Độ tự tin của AI          : {confidence_score:.2f}%")
+print("=========================================")
+import matplotlib.pyplot as plt
+
+plt.imshow(img)
+#plt.axis('off')
+plt.show()
